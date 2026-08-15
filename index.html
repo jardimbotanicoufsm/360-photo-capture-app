@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>360 Photo Capture App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- JSZip via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Intro / Permissions Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="intro-content">
+            <h1>360° Capture Tour</h1>
+            <p>We'll guide you through capturing 40 photos to create a full 360-degree spherical panorama.</p>
+            <ul class="instructions">
+                <li>Use a tripod if possible.</li>
+                <li>You will capture 5 levels of inclination.</li>
+                <li>8 shots per level (rotate ~45° right each time).</li>
+            </ul>
+            <button id="start-btn" class="primary-btn">Start & Grant Permissions</button>
+            <div id="permission-error" class="error-msg hidden"></div>
+        </div>
+    </div>
+
+    <!-- Main Capture Screen -->
+    <div id="capture-screen" class="screen hidden">
+        
+        <!-- Live Camera Feed -->
+        <video id="camera-feed" autoplay playsinline muted></video>
+        
+        <!-- Onion Skin Overlay (shows previous frame) -->
+        <canvas id="onion-skin"></canvas>
+
+        <!-- UI HUD overlay -->
+        <div class="hud">
+            
+            <div class="top-bar">
+                <div class="level-indicator">
+                    <span id="level-text">Level 1 (Target: Top +60°)</span>
+                </div>
+                <div class="shot-progress">
+                    <span id="shot-text">Shot 1 of 8</span>
+                </div>
+            </div>
+
+            <!-- Visual indicator for tilt / gyro -->
+            <div class="gyro-visualizer">
+                <div class="gyro-track">
+                    <!-- The ball moves up/down to represent inclination -->
+                    <div id="gyro-ball" class="gyro-ball"></div>
+                    <!-- Target bracket for current level -->
+                    <div id="gyro-target" class="gyro-target"></div>
+                </div>
+                <div id="gyro-text" class="gyro-text">Tilt: 0°</div>
+            </div>
+
+            <!-- Instructional Prompt -->
+            <div class="instruction-prompt" id="instruction-prompt">
+                Position camera facing Top (+60°)
+            </div>
+
+            <div class="bottom-controls">
+                <button id="capture-btn" class="capture-btn">
+                    <div class="capture-btn-inner"></div>
+                </button>
+
+                <div class="export-container">
+                    <button id="export-btn" class="primary-btn hidden">Export to ZIP</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Global Progress Bar at very bottom -->
+        <div class="global-progress-bar">
+            <div id="global-progress-fill" class="progress-fill"></div>
+        </div>
+        
+        <!-- Flash Effect -->
+        <div id="flash-effect" class="flash"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
